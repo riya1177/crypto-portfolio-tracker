@@ -1,0 +1,2 @@
+// Services placeholder directory for external services (e.g., Crypto Market Data API)
+module.exports = {};

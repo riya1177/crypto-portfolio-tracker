@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Crypto Portfolio Tracker</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span>🚀</span> Crypto Portfolio Tracker
+    </div>
+    <div class="nav-user">
+      <span class="user-badge" id="userBadge">Welcome</span>
+      <button class="btn-logout" id="logoutBtn">Logout</button>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <div class="dashboard-container">
+    <!-- Current Market Prices Banner (Labeled as requested) -->
+    <div class="market-banner">
+      <div class="market-header">
+        <span>⚡</span>
+        <h3>Current Market Prices</h3>
+      </div>
+      <div class="market-tickers" id="marketTickers">
+        <div class="spinner"></div>
+      </div>
+    </div>
+
+    <!-- Portfolio Summary Metrics -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-title">Total Investment</div>
+        <div class="metric-value" id="totalInvestment">$0.00</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-title">Current Value</div>
+        <div class="metric-value" id="currentValue">$0.00</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-title">Unrealized P&L ($)</div>
+        <div class="metric-value" id="unrealizedPnl">$0.00</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-title">Unrealized P&L (%)</div>
+        <div class="metric-value" id="unrealizedPnlPct">0.00%</div>
+      </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="dashboard-grid">
+      <!-- Left Column: Asset Table & Add Transaction -->
+      <div class="left-col">
+        <!-- Asset Holdings Table -->
+        <div class="section-card">
+          <div class="section-title">
+            <span>Asset Holdings</span>
+          </div>
+          <div class="table-responsive">
+            <table class="table" id="assetsTable">
+              <thead>
+                <tr>
+                  <th>Symbol</th>
+                  <th>Quantity</th>
+                  <th>Avg Buy Price</th>
+                  <th>Current Price</th>
+                  <th>Cost Basis</th>
+                  <th>Current Value</th>
+                  <th>P&L ($)</th>
+                  <th>P&L (%)</th>
+                </tr>
+              </thead>
+              <tbody id="assetsTableBody">
+                <tr>
+                  <td colspan="8" class="empty-state">Loading holdings...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Add Transaction Form -->
+        <div class="section-card">
+          <div class="section-title">
+            <span>Add Transaction</span>
+          </div>
+
+          <div id="txAlertBox" class="alert"></div>
+
+          <form id="addTxForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="txSymbol">Cryptocurrency</label>
+                <select id="txSymbol" class="form-select" required>
+                  <option value="BTC">BTC (Bitcoin)</option>
+                  <option value="ETH">ETH (Ethereum)</option>
+                  <option value="SOL">SOL (Solana)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="txType">Transaction Type</label>
+                <select id="txType" class="form-select" required>
+                  <option value="BUY">BUY</option>
+                  <option value="SELL">SELL</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="txQuantity">Quantity</label>
+                <input type="number" id="txQuantity" class="form-control" placeholder="0.5" step="any" min="0.00000001" required>
+              </div>
+
+              <div class="form-group">
+                <label for="txPrice">Price per Unit ($)</label>
+                <input type="number" id="txPrice" class="form-control" placeholder="65000" step="any" min="0.00000001" required>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="addTxBtn" class="btn btn-primary">
+                Add Transaction
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Transaction History Table -->
+        <div class="section-card">
+          <div class="section-title">
+            <span>Transaction History</span>
+          </div>
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Symbol</th>
+                  <th>Type</th>
+                  <th>Quantity</th>
+                  <th>Price ($)</th>
+                  <th>Total ($)</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="txHistoryBody">
+                <tr>
+                  <td colspan="7" class="empty-state">Loading transactions...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Allocation Chart -->
+      <div class="right-col">
+        <div class="section-card">
+          <div class="section-title">
+            <span>Portfolio Allocation</span>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="allocationChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/auth.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

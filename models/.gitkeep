@@ -1,0 +1,2 @@
+// Models placeholder directory for future schemas (e.g., User, Portfolio, Transaction)
+module.exports = {};
